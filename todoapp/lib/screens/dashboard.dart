@@ -75,6 +75,23 @@ class _DashboardState extends State<Dashboard> {
                     value: task.isCompleted,
                     onChanged: (_) => provider.toggleComplete(index),
                   ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          _showTaskDialog(context , index: index , oldTitle: task.title);
+                        },
+                        icon: Icon(Icons.edit),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          provider.deleteTask(index);
+                        },
+                        icon: Icon(Icons.delete),
+                      ),
+                    ],
+                  ),
                 );
               },
             ),
